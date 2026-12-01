@@ -11,13 +11,13 @@ import {
 import ContactForm from './components/ContactForm/ContactForm.jsx';
 import ContactList from './components/ContactList/ContactList.jsx';
 import Header from './components/Header/Header.jsx';
+import { INITIAL_FORM_STATE } from './constants/constants.js';
 import {
   addContact as addContactAction,
   deleteContact as deleteContactAction,
   setContacts as setContactsAction,
   updateContact as updateContactAction,
-} from './store/contactsSlice.js';
-import { INITIAL_FORM_STATE } from './utils/constants.js';
+} from './store/slices/contactsSlice.js';
 
 import styles from './App.module.css';
 

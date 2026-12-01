@@ -1,8 +1,12 @@
+import { use } from 'react';
+
 import ContactItem from '../ContactItem/ContactItem.jsx';
 
 import styles from './ContactList.module.css';
 
 function ContactList({ contacts, onEdit, onDelete, onNew }) {
+  use;
+
   return (
     <div className={styles.contentWrapper}>
       <div className={styles.contactListContainer}>
