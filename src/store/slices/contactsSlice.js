@@ -17,6 +17,9 @@ const contactsSlice = createSlice({
     },
     deleteContact: (state, action) => {
       state.items = state.items.filter((item) => item.id !== action.payload);
+      if (state.currentContact.id === action.payload) {
+        state.currentContact = INITIAL_FORM_STATE;
+      }
     },
     updateContact: (state, action) => {
       state.items = state.items.map((item) =>
@@ -32,6 +35,7 @@ const contactsSlice = createSlice({
   },
 });
 
+// prettier-ignore
 export const {
   setContacts,
   addContact,
