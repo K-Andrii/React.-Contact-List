@@ -1,8 +1,22 @@
 import { useEffect, useState } from 'react';
 
+import { useDispatch, useSelector } from 'react-redux';
+
+import {
+  addContact,
+  deleteContact,
+  updateContact,
+} from '../../store/slices/contactsSlice.js';
+
 import styles from './ContactForm.module.css';
 
-function ContactForm({ onSave, onDelete, currentContact }) {
+function ContactForm() {
+  const dispatch = useDispatch();
+
+  const currentContact = useSelector((state) => state.contacts.currentContact);
+  const isLoading = useSelector((state) => state.contacts.isLoading);
+  const error = useSelector((state) => state.contacts.error);
+
   const [formData, setFormData] = useState(currentContact);
 
   useEffect(() => {
@@ -15,7 +29,11 @@ function ContactForm({ onSave, onDelete, currentContact }) {
 
   const handleSaveClick = () => {
     if (!formData.firstName.trim()) return;
-    onSave(formData);
+    if (currentContact.id) {
+      dispatch(updateContact(formData));
+    } else {
+      dispatch(addContact(formData));
+    }
   };
 
   const handleClearField = (fieldName) => {
@@ -31,7 +49,8 @@ function ContactForm({ onSave, onDelete, currentContact }) {
             name="firstName"
             value={formData.firstName}
             onChange={handleChange}
-            placeholder="FirstName"
+            placeholder="FirstName *"
+            required
           />
           <button
             type="button"
@@ -95,14 +114,19 @@ function ContactForm({ onSave, onDelete, currentContact }) {
       </div>
 
       <div className={styles.buttonsWrapper}>
-        <button type="button" className="actionBtn" onClick={handleSaveClick}>
+        <button
+          type="button"
+          className={styles.actionBtn}
+          disabled={!formData.firstName.trim()}
+          onClick={handleSaveClick}
+        >
           Save
         </button>
         {currentContact.id && (
           <button
             type="button"
-            className="actionBtn"
-            onClick={() => onDelete(currentContact.id)}
+            className={styles.actionBtn}
+            onClick={() => dispatch(deleteContact(currentContact))}
           >
             Delete
           </button>
