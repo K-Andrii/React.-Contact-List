@@ -1,10 +1,10 @@
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
-import api from '../../api/api.js';
-import { INITIAL_FORM_STATE } from '../../constants/constants.js';
-import { handlePending, handleRejected } from '../../helpers/asyncHandler.js';
+import api from "../../api/api.js";
+import { INITIAL_FORM_STATE } from "../../constants/constants.js";
+import { handlePending, handleRejected } from "../../helpers/asyncHandler.js";
 
-const CONTACTS_SLICE_NAME = 'contacts';
+const CONTACTS_SLICE_NAME = "contacts";
 
 export const getContacts = createAsyncThunk(
   `${CONTACTS_SLICE_NAME}/getContacts`,
@@ -100,12 +100,12 @@ const contactsSlice = createSlice({
 
     // Matchers
     builder.addMatcher(
-      ({ type }) => type.endsWith('/rejected'),
+      ({ type }) => type.endsWith("/rejected"),
       handleRejected,
     );
-    builder.addMatcher(({ type }) => type.endsWith('/pending'), handlePending);
+    builder.addMatcher(({ type }) => type.endsWith("/pending"), handlePending);
     builder.addMatcher(
-      ({ type }) => type.endsWith('/fulfilled'),
+      ({ type }) => type.endsWith("/fulfilled"),
       (state) => {
         state.isLoading = false;
       },
@@ -113,9 +113,5 @@ const contactsSlice = createSlice({
   },
 });
 
-// prettier-ignore
-export const {
-  setCurrentContact,
-  resetCurrentContact
-} = contactsSlice.actions;
+export const { setCurrentContact, resetCurrentContact } = contactsSlice.actions;
 export default contactsSlice.reducer;

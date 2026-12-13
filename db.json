@@ -1,4 +1,12 @@
 {
-  "contacts": [],
+  "contacts": [
+    {
+      "firstName": "Андрій",
+      "lastName": "Каленюк",
+      "email": "and.kaleniuk@gmail.com",
+      "phone": "0960133220",
+      "id": "U2dCfJjPo2M"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

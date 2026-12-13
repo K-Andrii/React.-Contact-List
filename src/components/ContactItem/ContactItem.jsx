@@ -1,11 +1,11 @@
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from "react-redux";
 
 import {
   deleteContact,
   setCurrentContact,
-} from '../../store/slices/contactsSlice.js';
+} from "../../store/slices/contactsSlice.js";
 
-import styles from './ContactItem.module.css';
+import styles from "./ContactItem.module.css";
 
 function ContactItem({ contact }) {
   const dispatch = useDispatch();
