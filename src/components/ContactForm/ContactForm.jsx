@@ -1,21 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from "react-redux";
 
 import {
   addContact,
   deleteContact,
   updateContact,
-} from '../../store/slices/contactsSlice.js';
+} from "../../store/slices/contactsSlice.js";
 
-import styles from './ContactForm.module.css';
+import styles from "./ContactForm.module.css";
 
 function ContactForm() {
   const dispatch = useDispatch();
 
   const currentContact = useSelector((state) => state.contacts.currentContact);
   const isLoading = useSelector((state) => state.contacts.isLoading);
-  const error = useSelector((state) => state.contacts.error);
 
   const [formData, setFormData] = useState(currentContact);
 
@@ -27,21 +26,32 @@ function ContactForm() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSaveClick = () => {
+  const handleSaveClick = (e) => {
+    e.preventDefault();
+
+    const trimmedData = {
+      ...formData,
+      firstName: formData.firstName.trim(),
+      lastName: formData.lastName.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+    };
+
     if (!formData.firstName.trim()) return;
+
     if (currentContact.id) {
-      dispatch(updateContact(formData));
+      dispatch(updateContact(trimmedData));
     } else {
-      dispatch(addContact(formData));
+      dispatch(addContact(trimmedData));
     }
   };
 
   const handleClearField = (fieldName) => {
-    setFormData((prev) => ({ ...prev, [fieldName]: '' }));
+    setFormData((prev) => ({ ...prev, [fieldName]: "" }));
   };
 
   return (
-    <form className={styles.formContainer}>
+    <form className={styles.formContainer} onSubmit={handleSaveClick}>
       <div className={styles.inputsWrapper}>
         <div className={styles.inputGroup}>
           <input
@@ -55,7 +65,7 @@ function ContactForm() {
           <button
             type="button"
             className={styles.clearBtn}
-            onClick={() => handleClearField('firstName')}
+            onClick={() => handleClearField("firstName")}
           >
             ✕
           </button>
@@ -72,7 +82,7 @@ function ContactForm() {
           <button
             type="button"
             className={styles.clearBtn}
-            onClick={() => handleClearField('lastName')}
+            onClick={() => handleClearField("lastName")}
           >
             ✕
           </button>
@@ -89,7 +99,7 @@ function ContactForm() {
           <button
             type="button"
             className={styles.clearBtn}
-            onClick={() => handleClearField('email')}
+            onClick={() => handleClearField("email")}
           >
             ✕
           </button>
@@ -106,7 +116,7 @@ function ContactForm() {
           <button
             type="button"
             className={styles.clearBtn}
-            onClick={() => handleClearField('phone')}
+            onClick={() => handleClearField("phone")}
           >
             ✕
           </button>
@@ -117,7 +127,7 @@ function ContactForm() {
         <button
           type="button"
           className={styles.actionBtn}
-          disabled={!formData.firstName.trim()}
+          disabled={isLoading || !formData.firstName.trim()}
           onClick={handleSaveClick}
         >
           Save

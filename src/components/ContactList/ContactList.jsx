@@ -1,14 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from "react-redux";
 
 import {
   getContacts,
   resetCurrentContact,
-} from '../../store/slices/contactsSlice.js';
-import ContactItem from '../ContactItem/ContactItem.jsx';
+} from "../../store/slices/contactsSlice.js";
+import ContactItem from "../ContactItem/ContactItem.jsx";
 
-import styles from './ContactList.module.css';
+import styles from "./ContactList.module.css";
 
 function ContactList() {
   const dispatch = useDispatch();
