@@ -94,7 +94,7 @@ const contactsSlice = createSlice({
     builder.addCase(deleteContact.fulfilled, (state, { payload }) => {
       state.items = state.items.filter((item) => item.id !== payload.id);
       if (state.currentContact.id === payload.id) {
-        state.currentContact = [...INITIAL_FORM_STATE];
+        state.currentContact = { ...INITIAL_FORM_STATE };
       }
     });
 
