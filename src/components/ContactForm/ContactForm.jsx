@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from 'react-redux';
 
 import {
   addContact,
   deleteContact,
   updateContact,
-} from "../../store/slices/contactsSlice.js";
+} from '../../store/slices/contactsSlice.js';
 
-import styles from "./ContactForm.module.css";
+import styles from './ContactForm.module.css';
 
 function ContactForm() {
   const dispatch = useDispatch();
@@ -47,7 +47,7 @@ function ContactForm() {
   };
 
   const handleClearField = (fieldName) => {
-    setFormData((prev) => ({ ...prev, [fieldName]: "" }));
+    setFormData((prev) => ({ ...prev, [fieldName]: '' }));
   };
 
   return (
@@ -65,7 +65,7 @@ function ContactForm() {
           <button
             type="button"
             className={styles.clearBtn}
-            onClick={() => handleClearField("firstName")}
+            onClick={() => handleClearField('firstName')}
           >
             ✕
           </button>
@@ -82,7 +82,7 @@ function ContactForm() {
           <button
             type="button"
             className={styles.clearBtn}
-            onClick={() => handleClearField("lastName")}
+            onClick={() => handleClearField('lastName')}
           >
             ✕
           </button>
@@ -99,7 +99,7 @@ function ContactForm() {
           <button
             type="button"
             className={styles.clearBtn}
-            onClick={() => handleClearField("email")}
+            onClick={() => handleClearField('email')}
           >
             ✕
           </button>
@@ -116,7 +116,7 @@ function ContactForm() {
           <button
             type="button"
             className={styles.clearBtn}
-            onClick={() => handleClearField("phone")}
+            onClick={() => handleClearField('phone')}
           >
             ✕
           </button>
