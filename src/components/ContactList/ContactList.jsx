@@ -1,11 +1,7 @@
-import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 
-import { useDispatch, useSelector } from 'react-redux';
-
-import {
-  getContacts,
-  resetCurrentContact,
-} from '../../store/slices/contactsSlice.js';
+import { useGetContactsQuery } from '../../api/contactApi.js';
+import { resetCurrentContact } from '../../store/slices/contactsSlice.js';
 import ContactItem from '../ContactItem/ContactItem.jsx';
 
 import styles from './ContactList.module.css';
@@ -13,11 +9,7 @@ import styles from './ContactList.module.css';
 function ContactList() {
   const dispatch = useDispatch();
 
-  const contacts = useSelector((state) => state.contacts.items);
-
-  useEffect(() => {
-    dispatch(getContacts());
-  }, [dispatch]);
+  const { data: contacts = [] } = useGetContactsQuery();
 
   return (
     <div className={styles.contentWrapper}>

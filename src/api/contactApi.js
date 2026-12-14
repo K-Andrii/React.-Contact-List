@@ -1,42 +1,41 @@
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { fetchBaseQuery } from "@reduxjs/toolkit/query";
-import {BASE_URL} from "../constants/constants.js";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
+import { BASE_URL, CONTACTS_SLICE_NAME } from '../constants/constants.js';
 
 export const contactsApi = createApi({
   reducerPath: 'contactsApi',
-  baseQuery: fetchBaseQuery({baseUrl: BASE_URL}),
+  baseQuery: fetchBaseQuery({ baseUrl: BASE_URL }),
   tagTypes: ['Contacts'],
-  endpoints: (builder)=> ({
+  endpoints: (builder) => ({
     getContacts: builder.query({
-      query: () => '/contacts',
+      query: () => `/${CONTACTS_SLICE_NAME}`,
       providesTags: ['Contacts'],
     }),
     addContact: builder.mutation({
-      query : (contact) => ({
-        url: `/${contact}`,
+      query: (contact) => ({
+        url: `/${CONTACTS_SLICE_NAME}`,
         method: 'POST',
         body: contact,
       }),
       invalidatesTags: ['Contacts'],
     }),
     updateContact: builder.mutation({
-      query : (contact) => ({
-        url: `/${contact}`,
-          method: 'PATCH',
-          body: contact,
+      query: (contact) => ({
+        url: `/${CONTACTS_SLICE_NAME}/${contact.id}`,
+        method: 'PATCH',
+        body: contact,
       }),
       invalidatesTags: ['Contacts'],
     }),
     deleteContact: builder.mutation({
-      query : (contact) => ({
-        url: `/${contact}`,
-          method: 'DELETE',
+      query: (contact) => ({
+        url: `/${CONTACTS_SLICE_NAME}/${contact.id}`,
+        method: 'DELETE',
       }),
       invalidatesTags: ['Contacts'],
     }),
-  })
-}
+  }),
+});
 
 export const {
   useGetContactsQuery,

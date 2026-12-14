@@ -3,9 +3,13 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import {
-  addContact,
-  deleteContact,
-  updateContact,
+  useAddContactMutation,
+  useDeleteContactMutation,
+  useUpdateContactMutation,
+} from '../../api/contactApi.js';
+import {
+  resetCurrentContact,
+  setCurrentContact,
 } from '../../store/slices/contactsSlice.js';
 
 import styles from './ContactForm.module.css';
@@ -14,7 +18,10 @@ function ContactForm() {
   const dispatch = useDispatch();
 
   const currentContact = useSelector((state) => state.contacts.currentContact);
-  const isLoading = useSelector((state) => state.contacts.isLoading);
+  const [addContact, { isLoading: isAdding }] = useAddContactMutation();
+  const [updateContact, { isLoading: isUpdating }] = useUpdateContactMutation();
+  const [deleteContact, { isLoading: isDeleting }] = useDeleteContactMutation();
+  const isLoading = isAdding || isUpdating || isDeleting;
 
   const [formData, setFormData] = useState(currentContact);
 
@@ -26,7 +33,7 @@ function ContactForm() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSaveClick = (e) => {
+  const handleSaveClick = async (e) => {
     e.preventDefault();
 
     const trimmedData = {
@@ -37,12 +44,27 @@ function ContactForm() {
       phone: formData.phone.trim(),
     };
 
-    if (!formData.firstName.trim()) return;
+    if (!trimmedData.firstName) return;
 
-    if (currentContact.id) {
-      dispatch(updateContact(trimmedData));
-    } else {
-      dispatch(addContact(trimmedData));
+    try {
+      if (currentContact.id) {
+        const updatedContact = await updateContact(trimmedData).unwrap();
+        dispatch(setCurrentContact(updatedContact));
+      } else {
+        await addContact(trimmedData).unwrap();
+        dispatch(resetCurrentContact());
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleDeleteClick = async () => {
+    try {
+      await deleteContact(currentContact).unwrap();
+      dispatch(resetCurrentContact());
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -125,10 +147,9 @@ function ContactForm() {
 
       <div className={styles.buttonsWrapper}>
         <button
-          type="button"
+          type="submit"
           className={styles.actionBtn}
           disabled={isLoading || !formData.firstName.trim()}
-          onClick={handleSaveClick}
         >
           Save
         </button>
@@ -136,7 +157,8 @@ function ContactForm() {
           <button
             type="button"
             className={styles.actionBtn}
-            onClick={() => dispatch(deleteContact(currentContact))}
+            onClick={handleDeleteClick}
+            disabled={isLoading}
           >
             Delete
           </button>

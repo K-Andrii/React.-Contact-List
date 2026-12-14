@@ -1,7 +1,8 @@
 import { useDispatch, useSelector } from 'react-redux';
 
+import { useDeleteContactMutation } from '../../api/contactApi.js';
 import {
-  deleteContact,
+  resetCurrentContact,
   setCurrentContact,
 } from '../../store/slices/contactsSlice.js';
 
@@ -10,7 +11,13 @@ import styles from './ContactItem.module.css';
 function ContactItem({ contact }) {
   const dispatch = useDispatch();
 
-  const isLoading = useSelector((state) => state.isLoading);
+  const currentContact = useSelector((state) => state.contacts.currentContact);
+  const [deleteContact, { isLoading: isDeleting }] = useDeleteContactMutation();
+
+  const handleDelete = () => {
+    deleteContact(contact);
+    if (currentContact.id === contact.id) dispatch(resetCurrentContact());
+  };
 
   return (
     <div
@@ -24,8 +31,8 @@ function ContactItem({ contact }) {
       </div>
       <button
         className={styles.deleteContactBtn}
-        disabled={isLoading}
-        onClick={() => dispatch(deleteContact(contact))}
+        disabled={isDeleting}
+        onClick={() => handleDelete()}
         onDoubleClick={(e) => e.stopPropagation()}
       >
         ✕
